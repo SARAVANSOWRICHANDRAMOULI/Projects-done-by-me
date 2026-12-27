@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-08-08T10:45:56.746114Z",
+  "truck_id": "truck_01",
+  "topic": "logibridge/trucks/truck_01/inference",
+  "num_samples": 300,
+  "source_class": "Normal",
+  "bins": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "counts": [
+    0,
+    168,
+    24,
+    108
+  ],
+  "proportions": [
+    1e-06,
+    0.559999,
+    0.08,
+    0.36
+  ]
+}

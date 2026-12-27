@@ -1,0 +1,13 @@
+{
+  "variant": "M1_FP32_BASELINE",
+  "model_path": "training/models/fp32_model.keras",
+  "mean_latency_ms": 2.020104498078581,
+  "p95_latency_ms": 2.561420001438819,
+  "model_size_kb": 34.34375,
+  "accuracy_pct": 93.33333333333333,
+  "class2_accuracy_pct": 83.33333333333334,
+  "energy_per_inference_mj": 6.3042411123787305,
+  "latency_budget_ms": 30.0,
+  "class2_threshold": 0.0,
+  "eval_folds": 1
+}

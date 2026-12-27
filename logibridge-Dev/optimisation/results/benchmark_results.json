@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "M1_FP32_BASELINE",
+    "model_path": "training/models/fp32_model.keras",
+    "mean_latency_ms": 2.020104498078581,
+    "p95_latency_ms": 2.561420001438819,
+    "model_size_kb": 34.34375,
+    "accuracy_pct": 93.33333333333333,
+    "class2_accuracy_pct": 83.33333333333334,
+    "energy_per_inference_mj": 6.3042411123787305
+  },
+  {
+    "variant": "M2_PTQ_INT8",
+    "model_path": "optimisation/results\\m2_ptq_int8.tflite",
+    "mean_latency_ms": 0.014979499392211437,
+    "p95_latency_ms": 0.027525032055564218,
+    "model_size_kb": 4.578125,
+    "accuracy_pct": 80.0,
+    "class2_accuracy_pct": 83.33333333333334,
+    "energy_per_inference_mj": 0.006740774726495147
+  },
+  {
+    "variant": "M3_STRUCTURED_PRUNE_PTQ_INT8",
+    "model_path": "optimisation/results\\m3_pruned_int8.tflite",
+    "mean_latency_ms": 0.014087999879848212,
+    "p95_latency_ms": 0.02317499893251804,
+    "model_size_kb": 4.5078125,
+    "accuracy_pct": 81.66666666666667,
+    "class2_accuracy_pct": 83.33333333333334,
+    "energy_per_inference_mj": 0.005284056554934067
+  }
+]

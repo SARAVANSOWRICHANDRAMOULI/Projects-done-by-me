@@ -1,0 +1,69 @@
+---
+- name: Deploy LogiEdge inference stack
+  hosts: edge_nodes
+  # become: true
+
+  vars:
+    logibridge_dir: /opt/logibridge
+    container_name: logibridge_inference
+    image_name: logibridge-infer:latest
+    model_src: ../training/models/model_int8.tflite
+    reference_src: ../monitoring/reference_dist.json
+    model_dest: /opt/logibridge/model_int8.tflite
+    reference_dest: /opt/logibridge/reference_dist.json
+    truck_id: truck_01
+    mqtt_broker_host: host.docker.internal
+    mqtt_broker_port: "1883"
+
+  tasks:
+    - name: Create /opt/logibridge directory if not present
+      ansible.builtin.file:
+        path: "{{ logibridge_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Copy new model file to /opt/logibridge/model_int8.tflite
+      ansible.builtin.copy:
+        src: "{{ model_src }}"
+        dest: "{{ model_dest }}"
+        mode: "0644"
+
+    - name: Copy updated reference_dist.json
+      ansible.builtin.copy:
+        src: "{{ reference_src }}"
+        dest: "{{ reference_dest }}"
+        mode: "0644"
+
+    - name: Stop the running inference container if running
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        state: stopped
+      when: false
+
+    - name: Pull updated container image from local Docker registry
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        source: pull
+
+    - name: Start inference container with environment variables
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image_name }}"
+        state: started
+        restart_policy: unless-stopped
+        env:
+          MODEL_PATH: "{{ model_dest }}"
+          REFERENCE_DIST_PATH: "{{ reference_dest }}"
+          TRUCK_ID: "{{ truck_id }}"
+          MQTT_BROKER_HOST: "{{ mqtt_broker_host }}"
+          MQTT_BROKER_PORT: "{{ mqtt_broker_port }}"
+        volumes:
+          - "{{ logibridge_dir }}:{{ logibridge_dir }}:ro"
+
+    - name: Wait 15 seconds and verify container is running
+      ansible.builtin.shell: |
+        sleep 15
+        docker inspect -f '{{ "{{" }}.State.Running{{ "}}" }}' {{ container_name }}
+      register: container_status
+      changed_when: false
+      failed_when: container_status.stdout.strip() != "true"
