@@ -1,0 +1,12 @@
+
+pandas
+numpy
+nltk
+scikit-learn
+matplotlib
+seaborn
+transformers
+langdetect
+tf-keras
+sentencepiece
+streamlit
