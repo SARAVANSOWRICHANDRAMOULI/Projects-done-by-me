@@ -1,0 +1,4 @@
+Retrieval Method,Avg Query Latency (ms),Top-1 Relevance (avg 1-3),Top-3 Coverage
+Dense,5.42,1.8,0.4
+Sparse,12.98,2.3,0.7
+Hybrid,18.43,1.9,0.5
