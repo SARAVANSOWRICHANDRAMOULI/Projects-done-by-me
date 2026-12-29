@@ -1,0 +1,4 @@
+Evaluation,Dataset,Precision,Recall,F1,Accuracy
+Original pretrained model,MACCROBAT2018 - 200 documents,0.3871,0.2734,0.3205,
+Fine-tuned model,Unseen test set - 30 documents,0.8533641372724022,0.8730119977678571,0.861216256753296,0.8730119977678571
+Fine-tuned model,Strict entity-level - 30 documents,0.632114467408585,0.5416893732970027,0.5834189288334556,

@@ -1,0 +1,73 @@
+CLINICAL NER EXTRACTION - FINAL EVALUATION
+===========================================
+
+Dataset
+-------
+MACCROBAT2018
+
+Dataset split
+-------------
+Training documents   : 140
+Validation documents : 30
+Test documents       : 30
+
+Chunked dataset
+---------------
+Training chunks   : 275
+Validation chunks : 58
+Test chunks       : 56
+
+Model
+-----
+Base model: d4data/biomedical-ner-all
+Architecture: DistilBERT
+Entity types: 41
+BIO labels: 83
+
+Fine-tuning configuration
+-------------------------
+Epochs        : 5
+Learning rate : 3e-05
+Train batch   : 8
+Validation batch : 8
+
+TOKEN-LEVEL TEST PERFORMANCE
+----------------------------
+Precision : 85.3364%
+Recall    : 87.3012%
+F1 Score  : 86.1216%
+Accuracy  : 87.3012%
+
+STRICT ENTITY-LEVEL TEST PERFORMANCE
+------------------------------------
+True Positives  : 1988
+False Positives : 1157
+False Negatives : 1682
+
+Precision : 63.2114%
+Recall    : 54.1689%
+F1 Score  : 58.3419%
+
+BASELINE COMPARISON
+-------------------
+Original pretrained strict entity-level F1 : 32.05%
+Fine-tuned token-level F1                  : 86.1216%
+Fine-tuned strict entity-level F1          : 58.3419%
+
+CONCLUSION
+----------
+Domain-specific fine-tuning on MACCROBAT2018 substantially improved
+token-level clinical NER performance compared with the original
+pretrained model.
+
+The fine-tuned model achieved 87.30% token-level accuracy and
+86.12% token-level F1 on the unseen test set.
+
+Under strict entity-level evaluation, requiring exact entity type
+and character-boundary matching, the model achieved 63.21%
+precision, 54.17% recall and 58.34% F1.
+
+The difference between token-level and strict entity-level results
+is primarily associated with entity-boundary errors, subword
+tokenization, rare entity categories, class imbalance, and
+overlapping annotations in the MACCROBAT2018 dataset.
